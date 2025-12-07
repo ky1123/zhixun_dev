@@ -1,0 +1,55 @@
+services:
+  # MySQL 数据库
+  db:
+    image: mysql:8.0
+    container_name: zhixun-db  # 修改容器名称以避免冲突
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: campus_found
+      MYSQL_USER: campus_user
+      MYSQL_PASSWORD: 123qweasdzxc
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    
+  # 后端服务
+  backend:
+    image: zhixun-backend:latest
+    container_name: zhixun-backend
+    restart: always
+    ports:
+      - "8088:8088"
+    environment:
+      DB_URL: jdbc:mysql://zhixun-db:3306/campus_found?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      DB_USERNAME: campus_user
+      DB_PASSWORD: 123qweasdzxc
+      FILE_UPLOAD_PATH: /app/uploads
+    depends_on:
+      - db
+    volumes:
+      - backend_uploads:/app/uploads
+      
+  # 前端服务
+  frontend:
+    image: zhixun-frontend:latest
+    container_name: zhixun-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    # 添加网络模式以使前端能访问后端服务
+    networks:
+      - app-network
+
+# 添加网络定义
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db_data:
+  backend_uploads:

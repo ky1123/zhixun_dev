@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="76af04d0-a811-4650-a493-528e08dac709" name="campus_found@localhost Mapping">
+      <data-sources db="dea5fb4a-1c53-4475-8631-62840e5a8617" />
+      <scope>
+        <node kind="schema" qname="campus_found" />
+      </scope>
+    </mapping>
+  </component>
+</project>

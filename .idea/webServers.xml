@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="204d458d-c0ca-41ed-909c-fffe192ec1b4" name="aliyun">
+        <fileTransfer rootFolder="/usr/local" accessType="SFTP" host="8.148.85.214" port="22" sshConfigId="eb4df9a8-5db8-4fd4-95bc-efbffd019ecb" sshConfig="root@8.148.85.214:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" keepAliveTimeout="0" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>
