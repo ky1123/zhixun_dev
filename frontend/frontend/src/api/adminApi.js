@@ -156,5 +156,20 @@ export default {
   // 删除匹配记录
   deleteMatch(matchId) {
     return api.delete(`/admin/matches/${matchId}`)
+  },
+  
+  // 获取管理员列表（终极管理员专用）
+  getAdmins() {
+    return api.get('/ultimateAdmin/admins')
+  },
+  
+  // 创建管理员（终极管理员专用）
+  createAdmin(adminData) {
+    return api.post('/ultimateAdmin/admins', adminData)
+  },
+  
+  // 删除管理员（终极管理员专用）
+  deleteAdmin(adminId) {
+    return api.delete(`/ultimateAdmin/admins/${adminId}`)
   }
 }

@@ -16,6 +16,9 @@ public interface MatchRepository extends JpaRepository<Match, Long> {
     // 根据丢失记录实体和拾获物品实体查找匹配
     Match findByLostRecordAndFoundItem(LostRecord lostRecord, Item foundItem);
     
+    // 根据拾获物品查找所有匹配记录
+    List<Match> findByFoundItem(Item foundItem);
+    
     // 查找用户相关的匹配记录（作为失主或拾获者）
     @Query("SELECT m FROM Match m WHERE m.lostRecord.ownerUser.id = :userId OR m.foundItem.finderUser.id = :userId")
     List<Match> findUserRelatedMatches(@Param("userId") Long userId);

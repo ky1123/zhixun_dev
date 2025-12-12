@@ -85,5 +85,10 @@ export default {
     return api.get('/user/list', {
       params: { page, size }
     })
+  },
+  
+  // 删除用户
+  deleteUser(userId) {
+    return api.delete(`/user/${userId}`)
   }
 }

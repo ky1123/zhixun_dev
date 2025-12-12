@@ -115,7 +115,7 @@ const handleLogin = async () => {
     
     if (response.success) {
       // 登录成功，保存管理员信息到localStorage
-      localStorage.setItem('currentAdmin', JSON.stringify(response.data))
+      localStorage.setItem('admin', JSON.stringify(response.data))  // 修复：使用统一的admin键
       success.value = '登录成功，正在跳转...'
       setTimeout(() => {
         router.push('/admin/dashboard')

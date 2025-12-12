@@ -1,8 +1,10 @@
 package com.zhixun.demo.Service.impl;
 
 import com.zhixun.demo.Entity.Item;
+import com.zhixun.demo.Entity.Match;
 import com.zhixun.demo.Entity.User;
 import com.zhixun.demo.Repository.ItemRepository;
+import com.zhixun.demo.Repository.MatchRepository;
 import com.zhixun.demo.Repository.UserRepository;
 import com.zhixun.demo.Service.ItemService;
 import com.zhixun.demo.Service.MatchService;
@@ -19,12 +21,15 @@ public class ItemServiceImpl implements ItemService {
 
     @Autowired
     private ItemRepository itemRepository;
-
+    
     @Autowired
     private UserRepository userRepository;
     
     @Autowired
     private MatchService matchService;
+    
+    @Autowired
+    private MatchRepository matchRepository;
 
     @Override
     public Item createItem(CreateItemRequest request, Long finderUserId) {
@@ -34,13 +39,13 @@ public class ItemServiceImpl implements ItemService {
         Item item = new Item();
         item.setItemName(request.getItemName());
         item.setDescription(request.getDescription());
+        item.setCategory(request.getCategory());
         item.setFoundCampusArea(request.getFoundCampusArea());
         item.setFoundSpecificLocation(request.getFoundSpecificLocation());
-        item.setCategory(request.getCategory());
+        item.setFoundTime(request.getFoundTime());
         item.setImageUrl(request.getImageUrl());
         item.setStatus("FOUND"); // 默认状态为FOUND
         item.setFinderUser(finderUser);
-        item.setFoundTime(request.getFoundTime());
         item.setCreatedAt(LocalDateTime.now());
         item.setUpdatedAt(LocalDateTime.now());
         
@@ -119,6 +124,12 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public void deleteItem(Long itemId) {
         Item item = getItemById(itemId);
+        
+        // 先删除与该物品相关的所有匹配记录
+        List<Match> matches = matchRepository.findByFoundItem(item);
+        matchRepository.deleteAll(matches);
+        
+        // 再删除物品本身
         itemRepository.delete(item);
     }
     

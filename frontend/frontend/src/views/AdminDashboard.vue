@@ -2,7 +2,10 @@
   <div class="admin-dashboard">
     <div class="dashboard-header">
       <h1>{{ currentAdmin && currentAdmin.isUltimate ? '终极管理员控制台' : '管理员控制台' }}</h1>
-      <button @click="logout" class="logout-btn">退出登录</button>
+      <div class="header-actions">
+        <button @click="refreshAllData" class="refresh-btn">刷新数据</button>
+        <button @click="logout" class="logout-btn">退出登录</button>
+      </div>
     </div>
     
     <div class="dashboard-stats">
@@ -400,13 +403,7 @@ const formatDate = (dateString) => {
 // 页面加载时检查登录状态
 onMounted(() => {
   checkLoginStatus()
-  loadStats()
-  loadUsers()
-  loadItems()
-  // 仅终极管理员加载管理员列表
-  if (currentAdmin.value && currentAdmin.value.isUltimate) {
-    loadAdmins()
-  }
+  refreshAllData()
 })
 
 const checkLoginStatus = () => {
@@ -423,20 +420,42 @@ const checkLoginStatus = () => {
   }
 }
 
-const loadStats = async () => {
+// 刷新所有数据
+const refreshAllData = async () => {
   try {
-    const [userRes, itemRes, lostRecordRes, matchRes] = await Promise.all([
-      userApi.getUsers(),
-      itemApi.getItems(),
-      lostRecordApi.getLostRecords(),
-      matchApi.getMatches()
+    // 显示加载状态
+    const originalStats = { ...stats.value }
+    stats.value = { users: 0, items: 0, lostRecords: 0, matches: 0 }
+    
+    // 并行加载所有数据
+    await Promise.all([
+      loadStats(),
+      loadUsers(),
+      loadItems(),
+      loadAdmins()
     ])
     
-    stats.value = {
-      users: userRes.data?.length || 0,
-      items: itemRes.data?.length || 0,
-      lostRecords: lostRecordRes.data?.length || 0,
-      matches: matchRes.data?.length || 0
+    alert('数据刷新成功')
+  } catch (err) {
+    console.error('刷新数据失败:', err)
+    alert('刷新数据失败: ' + err.message)
+  }
+}
+
+const loadStats = async () => {
+  try {
+    // 使用管理员专用的统计接口获取系统统计数据
+    const response = await adminApi.getStats()
+    
+    if (response.success) {
+      stats.value = {
+        users: response.data.totalUsers || 0,
+        items: response.data.totalItems || 0,
+        lostRecords: response.data.totalLostRecords || 0,
+        matches: response.data.totalMatches || 0
+      }
+    } else {
+      console.error('获取统计信息失败:', response.message)
     }
   } catch (err) {
     console.error('加载统计数据失败:', err)
@@ -797,6 +816,29 @@ const logout = async () => {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.refresh-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.refresh-btn:hover {
+  background: #45a049;
+}
+
+.refresh-btn:active {
+  transform: translateY(1px);
 }
 
 .dashboard-header {

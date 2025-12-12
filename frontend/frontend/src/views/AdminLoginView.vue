@@ -106,7 +106,7 @@ const handleLogin = async () => {
         localStorage.setItem('admin', JSON.stringify({ ...response.data, isAdmin: true, isUltimate: true }))
         success.value = '终极管理员登录成功，正在跳转...'
         setTimeout(() => {
-          router.push('/ultimate-admin/dashboard')
+          router.push('/admin/dashboard')  // 修复：跳转到统一的仪表板路径
         }, 1000)
         return
       } else {
@@ -126,7 +126,7 @@ const handleLogin = async () => {
       localStorage.setItem('admin', JSON.stringify({ ...response.data, isAdmin: true, isUltimate: false }))
       success.value = '普通管理员登录成功，正在跳转...'
       setTimeout(() => {
-        router.push('/admin/dashboard')
+        router.push('/admin/dashboard')  // 保持一致的跳转路径
       }, 1000)
     } else {
       error.value = response.message || '登录失败'

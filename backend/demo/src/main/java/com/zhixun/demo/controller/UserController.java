@@ -11,6 +11,9 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
@@ -70,6 +73,22 @@ public class UserController {
     public ApiResponse<Long> getUserCount() {
         long count = userService.getUserCount();
         return ApiResponse.success(count);
+    }
+    
+    // 获取所有用户接口（分页）
+    @GetMapping("/list")
+    public ApiResponse<List<UserResponse>> getAllUsers(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        try {
+            List<User> users = userService.getAllUsers(page, size);
+            List<UserResponse> responses = users.stream()
+                    .map(this::convertToResponse)
+                    .collect(Collectors.toList());
+            return ApiResponse.success(responses);
+        } catch (Exception e) {
+            return ApiResponse.error("获取用户列表失败: " + e.getMessage());
+        }
     }
 
     private UserResponse convertToResponse(User user) {

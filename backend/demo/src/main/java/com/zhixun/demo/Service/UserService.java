@@ -26,6 +26,9 @@ public interface UserService {
     // 管理员功能：获取所有用户
     List<User> getAllUsers();
     
+    // 管理员功能：获取所有用户（分页）
+    List<User> getAllUsers(int page, int size);
+    
     // 管理员功能：搜索用户
     List<User> searchUsers(String keyword);
     

@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import AuthView from '../views/AuthView.vue'
-import AdminAuthView from '../views/AdminAuthView.vue'
+// 删除旧的管理员认证视图导入
 import AdminDashboard from '../views/AdminDashboard.vue'
 import ItemsView from '../views/ItemsView.vue'
 import LostRecordsView from '../views/LostRecordsView.vue'
